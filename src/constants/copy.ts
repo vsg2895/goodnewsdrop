@@ -290,6 +290,11 @@ export const COPY = {
     title: 'The Friday Drop.',
     subtitle: 'One email a week: which casinos moved, and whose terms moved under them.',
     placeholder: 'Your email address',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     // The two halves of the line in the GREEN TICKER — the mockup's own
     // "Good news / The Friday Drop: new casinos and fresh bonuses, straight to
