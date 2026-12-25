@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -191,53 +191,56 @@ export default function NewsletterForm({
               pointerEvents: 'none',
             }}
           />
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            // 48px in BOTH tones. `compact` means "no intro", not "small":
-            // the sibling sites shrink the field to 42px for a header pill,
-            // and 42px is under the 44px tap target.
-            // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
-            // The band form is `flex-col` on a phone and only becomes a row
-            // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
-            // to the MAIN axis — so in column mode it zeroed the field's
-            // HEIGHT, and the `h-12` beside it lost: the subscribe field
-            // shipped 22.5px tall on a phone, half its size and half the tap
-            // target. In row mode it is still needed, or `w-full` takes the
-            // whole line and pushes the key out. So it applies only from the
-            // width the form actually becomes a row.
-            //
-            // TRANSPARENT and BORDERLESS in both tones: the enclosing box on
-            // the <form> is the only edge, and on the ticker the green has to
-            // read straight through the field for the pair to look printed on
-            // the strip rather than laid over it.
-            //
-            // The focus ring is therefore on the FORM, not here — see above —
-            // because a ring drawn around a borderless field inside a box
-            // would be a second rectangle 1.5px inside the first. It takes the
-            // colour that is visible on each ground: the highlighter on the
-            // green (13.71:1 against the ink of its own outline, and plainly
-            // visible against the green), the brand green on the paper.
-            //
-            // The placeholder on the ticker is the mockup's #CDEBD9, which is
-            // 4.98:1 on the deep green it now sits on.
-            className={
-              onBar
-                ? 'h-11 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3.5 text-[14.5px] text-white placeholder:text-[#cdebd9] focus:outline-none'
-                : 'h-12 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-4 text-[15px] text-ink placeholder:text-muted focus:outline-none'
-            }
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper mirrors the width the field
+              carries, so the row lays out exactly as it did. */}
+          <span className="relative flex items-center min-w-0 flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              // 48px in BOTH tones. `compact` means "no intro", not "small":
+              // the sibling sites shrink the field to 42px for a header pill,
+              // and 42px is under the 44px tap target.
+              // `flex-1` IS BREAKPOINT-PREFIXED, and that is load-bearing.
+              // The band form is `flex-col` on a phone and only becomes a row
+              // further up. `flex-1` is `flex: 1 1 0%`, and flex-basis applies
+              // to the MAIN axis — so in column mode it zeroed the field's
+              // HEIGHT, and the `h-12` beside it lost: the subscribe field
+              // shipped 22.5px tall on a phone, half its size and half the tap
+              // target. In row mode it is still needed, or `w-full` takes the
+              // whole line and pushes the key out. So it applies only from the
+              // width the form actually becomes a row.
+              //
+              // TRANSPARENT and BORDERLESS in both tones: the enclosing box on
+              // the <form> is the only edge, and on the ticker the green has to
+              // read straight through the field for the pair to look printed on
+              // the strip rather than laid over it.
+              //
+              // The focus ring is therefore on the FORM, not here — see above —
+              // because a ring drawn around a borderless field inside a box
+              // would be a second rectangle 1.5px inside the first. It takes the
+              // colour that is visible on each ground: the highlighter on the
+              // green (13.71:1 against the ink of its own outline, and plainly
+              // visible against the green), the brand green on the paper.
+              //
+              // The placeholder on the ticker is the mockup's #CDEBD9, which is
+              // 4.98:1 on the deep green it now sits on.
+              className={
+                onBar
+                  ? 'h-11 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3.5 text-[14.5px] text-white placeholder:text-[#cdebd9] focus:outline-none'
+                  : 'h-12 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-4 text-[15px] text-ink placeholder:text-muted focus:outline-none'
+              }
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
