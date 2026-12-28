@@ -49,9 +49,9 @@ export default function BonusGroups({ sections }: { sections: BonusSection[] }) 
             <h3 id={`bonus-${section.slug}-heading`} className="lbl flex min-w-0 flex-1 items-center gap-3.5 text-[14px] text-ink">
               <span className="[overflow-wrap:anywhere]">{section.name}</span>
               <span className="sr-only">
-                {' '}— {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
+                {' '}— showing {section.offers.length} of {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
               </span>
-              <span aria-hidden className="shrink-0 text-[13px] text-muted tabular-nums">{section.offers_count}</span>
+              <span aria-hidden className="shrink-0 text-[13px] text-muted tabular-nums">{section.offers.length} of {section.offers_count}</span>
               {/* The mockup's `.subh::after`: the rule that runs off the label
                   to the right margin. A spacer, not a border on the heading —
                   it has to start where the words end. */}
